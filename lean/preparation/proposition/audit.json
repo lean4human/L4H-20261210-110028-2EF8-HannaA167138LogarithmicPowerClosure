@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural indexing includes n=0. The field cannot have positive characteristic, ensuring factorial casts are nonzero even when n is large.",
+      "clause": "domain",
+      "conclusion": "The quantified K and L are the ambient field and input sequence used in both the premise and the powered-sequence conclusion.",
+      "definitions": "K is a characteristic-zero field and L is a sequence in K whose indices are the natural numbers including zero, as stated in the frozen assumptions.",
+      "dependencies": "Lean uses the Mathlib Field and CharZero classes and ℕ. The transform and integrality predicates use these same field parameters.",
+      "hypotheses": "Field and CharZero supply the coefficient arithmetic, including integer embedding and division by positive factorials. No restrictions such as L(0)=1 are imposed.",
+      "nonvacuity": "The rational numbers form a characteristic-zero field and the all-zero sequence provides a well-defined input whose logarithmic transform is integral.",
+      "quantifiers": "The target universally quantifies over a field K and every function L from natural numbers to K, with no omitted sequence parameters.",
+      "scope_and_credit": "A167138 COMMENTS gives an unrestricted sequence and positive integral powers. The frozen characteristic-zero field formulation makes the formal denominators meaningful. The upstream theorem uses precisely that field generality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 term is L(0), since zero factorial is one and the zeroth power of the logarithm is the constant series one. There is no analytic convergence condition.",
+      "clause": "logarithmic-transform",
+      "conclusion": "The resulting ordinary formal series is F_L(x) as used for both L and the sequence of pointwise positive powers in the conjecture.",
+      "definitions": "PowerSeries.mk builds coefficients L(n)/n! in the exponential generating series. Substitution by PowerSeries.log K gives the displayed formal log(1+x) composition, whose degree-j coefficient for j≥1 is (-1)^(j-1)/j.",
+      "dependencies": "The frozen target imports Mathlib and uses PowerSeries.mk, PowerSeries.subst, PowerSeries.log and Nat.factorial with a cast into K.",
+      "hypotheses": "The field has characteristic zero, so each factorial and each positive integer j is invertible. The formal logarithm has constant term zero, permitting coefficientwise substitution.",
+      "nonvacuity": "The constant series one is obtained from L(0)=1 and L(n)=0 for n>0. All its ordinary coefficients are integer casts.",
+      "quantifiers": "For each K and sequence L, all n≥0 contribute to the formal series. For each fixed ordinary degree d, the substituted logarithm has contributions only from n≤d.",
+      "scope_and_credit": "The logarithmic composition is the one printed verbatim in A167138 COMMENTS. A167138 EXAMPLE illustrates it using the partition generating series, and the general comment does not restrict L to that example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over degrees includes d=0 and all nonnegative degrees. The constant coefficient therefore must also be an integer cast.",
+      "clause": "integer-series",
+      "conclusion": "Every coefficient of the ordinary formal series belongs to the integers embedded in K, the integrality property asserted in both halves of the source implication.",
+      "definitions": "The predicate hannaIntegralSeries uses ∀ d, ∃ z : ℤ, PowerSeries.coeff d f = (z : K), giving exactly the coefficientwise image of the integer power series ring.",
+      "dependencies": "PowerSeries.coeff selects ordinary coefficients of a formal power series, and the integer cast is the canonical one furnished by the characteristic-zero field.",
+      "hypotheses": "The ambient char-zero field provides injective integer casting; the integral-series predicate asserts membership of all coefficients in its image.",
+      "nonvacuity": "The zero series satisfies the predicate by choosing z=0 at every coefficient degree. A constant one series likewise satisfies the predicate.",
+      "quantifiers": "For every ordinary coefficient degree d, a possibly degree-dependent integer z is required to equal that coefficient after casting into K.",
+      "scope_and_credit": "The phrase integer series occurs twice in the source comment with the same meaning. The fixed upstream result explicitly includes degree zero and arbitrary L(0).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every positive integer m is represented by a natural number satisfying 0<m. The exponent m=1 is included; m=0 is outside the source scope. The sequence and coefficient indices start at zero.",
+      "clause": "positive-power-closure",
+      "conclusion": "The implication asserts hannaIntegralSeries (hannaLogarithmicTransform (fun n => L n ^ m)). This is the positive assertion of the question and the direction of the source whenever condition.",
+      "definitions": "The function fun n => L n ^ m denotes exactly the termwise powers under a common exponent, and its logarithmic transform uses the same denominator n! and same logarithm as the input.",
+      "dependencies": "All dependencies in the frozen implication are the two preceding definitions and the natural-number power operation in K. The fixed upstream result has the same parameters and direction.",
+      "hypotheses": "The only integrality hypothesis is hannaIntegralSeries (hannaLogarithmicTransform L), together with characteristic-zero field arithmetic and the strict positivity of m.",
+      "nonvacuity": "The constant-one series example gives an integral premise and well-defined powered sequence for every positive exponent. The universal implication covers nonconstant integral series too.",
+      "quantifiers": "For every K and L satisfying the premise, every natural number m with 0<m is covered. The power is a single common m throughout the sequence and the conclusion holds in every coefficient degree.",
+      "scope_and_credit": "Hanna posed the full power conjecture in OEIS A167138 COMMENTS. The A167138 square example is an illustration. A167540 asks the distinct affine-index replacement question. The cited TrureTuring result is a subsequent formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e697c17dec2360e1be301911b9de26c984f42c79cda866d09bf3cc4441d0ca9",
+  "repository": "lean4human/L4H-20261210-110028-2EF8-HannaA167138LogarithmicPowerClosure",
+  "reviewer_operation": "site-review--9_1jVR0wxPWWRTLSesEGZo5DaMpP_levLF63hyWizc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A167138 entry contains a single general conjecture in COMMENTS at line 200, with the same integer-series condition on both transforms and the quantifier for all integers m>0. The entry description at line 131, FORMULA at line 241 and EXAMPLE at lines 257–265 concern the square of the partition-series logarithmic coordinates. The four anchored clauses cover the complete domain, transform, coefficientwise integer membership, premise and powered conclusion, including degree zero. No additional question occurs in the supplied A167138 entry. A167540 COMMENTS line 202 instead quantifies affine index maps with m>0 and b≥0 as a separate question. The dated AUTHOR line at 351 supports the entry-year attribution, and the separate pinned TrureTuring result gives the subsequent proof.",
+  "source_digest": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f",
+  "target_id": "proposition"
+}

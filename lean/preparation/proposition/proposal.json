@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any field of characteristic zero and let $L\\colon\\mathbb{N}\\to K$ be any sequence, indexed from zero.",
+      "id": "domain",
+      "lean_fragment": "∀ (K : Type u) [Field K] [CharZero K] (L : ℕ → K),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the formal power series ring $K[[x]]$, set\n$$\nF_L(x)=\\sum_{n\\ge 0}L(n)\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n$$\nusing the formal series $\\log(1+x)=\\sum_{j\\ge1}(-1)^{j-1}x^j/j$.",
+      "id": "logarithmic-transform",
+      "lean_fragment": "noncomputable def hannaLogarithmicTransform {K : Type*} [Field K] [CharZero K]\n    (L : ℕ → K) : PowerSeries K :=\n  (PowerSeries.mk fun n => L n / (n.factorial : K)).subst (PowerSeries.log K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbb{Z}[[x]]$ is identified with its image in $K[[x]]$ under coefficientwise integer casting, including the coefficient of degree zero.",
+      "id": "integer-series",
+      "lean_fragment": "def hannaIntegralSeries {K : Type*} [Field K] [CharZero K]\n    (f : PowerSeries K) : Prop :=\n  ∀ d, ∃ z : ℤ, PowerSeries.coeff d f = (z : K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $F_L(x)\\in\\mathbb{Z}[[x]]$. Does the same integrality hold after raising each value of $L$ to the same positive integer power? That is, does every integer $m>0$ satisfy\n$$\nF_{L^m}(x)=\\sum_{n\\ge 0}L(n)^m\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n\\in\\mathbb{Z}[[x]].\n$$",
+      "id": "positive-power-closure",
+      "lean_fragment": "hannaIntegralSeries (hannaLogarithmicTransform L) →\n      ∀ m : ℕ, 0 < m →\n        hannaIntegralSeries (hannaLogarithmicTransform (fun n => L n ^ m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4544f10c688d906833e169211f75d023fac07295",
+  "reading": {
+    "en": {
+      "contribution": "The formal target represents the complete implication in A167138 COMMENTS for arbitrary sequences over characteristic-zero fields, including degree zero and every positive exponent. The fixed TrureTuring theorem result establishes this positive statement, and a direct citation is prepared for topic CI.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A167138, whose AUTHOR line dates the entry to 3 November 2009. The comment has no separately recorded date. The existing formal proof is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna asks whether the ordinary integer-coefficient property of a formal series is preserved when the values of its logarithmic-coordinate sequence are raised to one common positive integer power. The partition generating series provides the motivating square example in OEIS A167138.",
+      "statement": "Suppose $F_L(x)\\in\\mathbb{Z}[[x]]$. Does the same integrality hold after raising each value of $L$ to the same positive integer power? That is, does every integer $m>0$ satisfy\n$$\nF_{L^m}(x)=\\sum_{n\\ge 0}L(n)^m\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n\\in\\mathbb{Z}[[x]].\n$$",
+      "title": "Hanna’s logarithmic integer-series power closure conjecture (OEIS A167138)"
+    },
+    "zh": {
+      "contribution": "冻结目标完整表达 A167138 的 COMMENTS 栏中的全称蕴含，覆盖任意特征零域、任意从零编号的数列、每个正整数指数以及包括常数项在内的全部系数。固定 TrureTuring 定理 result 给出正向完整解答，已准备直接引用以交题仓 CI 验证。",
+      "credit": "原猜想归属 Paul D. Hanna。OEIS A167138 的 AUTHOR 栏记载条目日期为 2009 年 11 月 3 日，猜想评论本身无独立时间戳。已有形式化证明归功于所引固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring 定理。",
+      "motivation": "Hanna 考察对数坐标中任意数列逐项取同一正整数次幂时，所得形式级数的普通整数系数性质是否保持。OEIS A167138 以分拆数生成级数对应序列的逐项平方为例。",
+      "statement": "假设 $F_L(x)\\in\\mathbb{Z}[[x]]$。把序列 $L$ 的每一项都取同一个正整数次幂后，所得级数是否仍有整数系数？也就是说，对每个正整数 $m$，是否都有\n$$\nF_{L^m}(x)=\\sum_{n\\ge 0}L(n)^m\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n\\in\\mathbb{Z}[[x]].\n$$",
+      "title": "Hanna 的对数整系数级数逐项幂闭包猜想（OEIS A167138）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110028-2EF8-HannaA167138LogarithmicPowerClosure",
+  "review_scope": {
+    "boundary_cases": "The logarithm has zero constant coefficient and the transform includes n=0 and ordinary degree zero. The first permitted exponent is m=1, with no condition fixing L(0).",
+    "correspondence": {
+      "conclusion": "For every positive integral exponent m, the transformed sequence of pointwise powers L(n)^m has integral ordinary coefficients in all degrees.",
+      "correspondence": "The frozen Lean target expresses exactly the displayed implication and exponent quantifier, using hannaLogarithmicTransform and hannaIntegralSeries for the two mathematical definitions. The fixed upstream theorem result has the same argument order and conclusion.",
+      "definitions": "The transform is an ordinary formal power series obtained by substituting log(1+x) in the exponential generating series of L. Integral series means every ordinary coefficient is an integer cast.",
+      "hypotheses": "A characteristic-zero field permits the printed factorial and logarithm denominators. The input L is arbitrary on the natural numbers starting at zero, and its transformed series is required to be integral.",
+      "reviewer": "site-review--9_1jVR0wxPWWRTLSesEGZo5DaMpP_levLF63hyWizc",
+      "scope": "The assigned source is the unrestricted A167138 conjecture, including the example as a special case. The A167540 conjecture with L(mn+b) is a separate question. Archive-reported A167139 and A167141 restatements should share this target if confirmed.",
+      "source_statement": "The sole conjecture in A167138 COMMENTS (archived HTML line 200) asserts integer-series membership for the logarithmic transform of L(n)^m whenever it holds for L(n), for all integers m>0."
+    },
+    "dependencies": "The frozen target depends on Mathlib definitions of formal power series, formal logarithm, substitution, coefficient extraction, natural factorial and integer casts. The proposed proof cites the separately pinned TrureTuring result and is subject to server admission and topic CI.",
+    "domains": "The coefficient field is any characteristic-zero field K at the quantified universe, L maps ℕ to K, coefficient degrees are natural numbers, and exponents range over positive natural numbers.",
+    "nonvacuity": "Over K=ℚ the zero sequence has zero integral transform, and the sequence supported at n=0 with value one has constant-one integral transform. Thus the integrality premise is realizable.",
+    "preparer": "site-publication-4544f10c688d906833e169211f75d023fac07295",
+    "reviewer": "site-review--9_1jVR0wxPWWRTLSesEGZo5DaMpP_levLF63hyWizc",
+    "source_sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f",
+    "target_digest": "6eea0c1a6c9d451dfd8520e82af09229ebba0f8675fe160f5a3f2f06e35ef528"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A167138, COMMENTS, the sole comment beginning “Conjecture: For all integers m > 0”.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s OEIS entry states the general conjecture and illustrates the square case using the partition generating series. The cited TrureTuring theorem proves the conjecture for every characteristic-zero field, arbitrary input sequences and all positive exponents.",
+    "revision": "4544f10c688d906833e169211f75d023fac07295",
+    "sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f"
+  },
+  "source_digest": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f",
+  "sources": {
+    "README.md": {
+      "sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- Substitute the formal logarithm log(1 + X) into the exponential generating series. -/\nnoncomputable def hannaLogarithmicTransform {K : Type*} [Field K] [CharZero K]\n    (L : ℕ → K) : PowerSeries K :=\n  (PowerSeries.mk fun n => L n / (n.factorial : K)).subst (PowerSeries.log K)\n\n/-- Each ordinary coefficient lies in the image of the integers. -/\ndef hannaIntegralSeries {K : Type*} [Field K] [CharZero K]\n    (f : PowerSeries K) : Prop :=\n  ∀ d, ∃ z : ℤ, PowerSeries.coeff d f = (z : K)\n\n/-- Hanna's conjecture in OEIS A167138, COMMENTS. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) [Field K] [CharZero K] (L : ℕ → K),\n    hannaIntegralSeries (hannaLogarithmicTransform L) →\n      ∀ m : ℕ, 0 < m →\n        hannaIntegralSeries (hannaLogarithmicTransform (fun n => L n ^ m))\n",
+    "state": "preparing",
+    "target_digest": "6eea0c1a6c9d451dfd8520e82af09229ebba0f8675fe160f5a3f2f06e35ef528"
+  },
+  "target_id": "proposition"
+}
