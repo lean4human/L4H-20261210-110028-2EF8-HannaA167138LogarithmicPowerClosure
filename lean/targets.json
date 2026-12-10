@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110028-2EF8-HannaA167138LogarithmicPowerClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Suppose $F_L(x)\\in\\mathbb{Z}[[x]]$. Does the same integrality hold after raising each value of $L$ to the same positive integer power? That is, does every integer $m>0$ satisfy\n$$\nF_{L^m}(x)=\\sum_{n\\ge 0}L(n)^m\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n\\in\\mathbb{Z}[[x]].\n$$",
+          "title": "Hanna’s logarithmic integer-series power closure conjecture (OEIS A167138)",
+          "value": "The conjecture asks whether integrality in logarithmic coordinates is preserved by taking pointwise powers of the underlying sequence. The square case for the partition generating series gives the sequence in A167138."
+        },
+        "zh": {
+          "statement": "假设 $F_L(x)\\in\\mathbb{Z}[[x]]$。把序列 $L$ 的每一项都取同一个正整数次幂后，所得级数是否仍有整数系数？也就是说，对每个正整数 $m$，是否都有\n$$\nF_{L^m}(x)=\\sum_{n\\ge 0}L(n)^m\\frac{\\bigl(\\log(1+x)\\bigr)^n}{n!}\n\\in\\mathbb{Z}[[x]].\n$$",
+          "title": "Hanna 的对数整系数级数逐项幂闭包猜想（OEIS A167138）",
+          "value": "该猜想考察序列逐项取幂后，经对数变换所得的形式级数是否保持整数系数。对分拆数生成级数对应的序列逐项平方，就得到 A167138 所列数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A167138, COMMENTS, the sole comment beginning “Conjecture: For all integers m > 0”.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna’s OEIS entry states the general conjecture and illustrates the square case using the partition generating series. The cited TrureTuring theorem proves the conjecture for every characteristic-zero field, arbitrary input sequences and all positive exponents.",
+        "revision": "4544f10c688d906833e169211f75d023fac07295",
+        "sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f"
+      },
+      "state": "preparing",
+      "target_digest": "6eea0c1a6c9d451dfd8520e82af09229ebba0f8675fe160f5a3f2f06e35ef528"
+    }
+  }
 }
