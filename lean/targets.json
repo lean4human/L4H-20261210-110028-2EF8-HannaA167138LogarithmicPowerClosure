@@ -24,6 +24,30 @@
           "value": "该猜想考察序列逐项取幂后，经对数变换所得的形式级数是否保持整数系数。对分拆数生成级数对应的序列逐项平方，就得到 A167138 所列数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The logarithm has zero constant coefficient and the transform includes n=0 and ordinary degree zero. The first permitted exponent is m=1, with no condition fixing L(0).",
+        "correspondence": {
+          "conclusion": "For every positive integral exponent m, the transformed sequence of pointwise powers L(n)^m has integral ordinary coefficients in all degrees.",
+          "correspondence": "The frozen Lean target expresses exactly the displayed implication and exponent quantifier, using hannaLogarithmicTransform and hannaIntegralSeries for the two mathematical definitions. The fixed upstream theorem result has the same argument order and conclusion.",
+          "definitions": "The transform is an ordinary formal power series obtained by substituting log(1+x) in the exponential generating series of L. Integral series means every ordinary coefficient is an integer cast.",
+          "hypotheses": "A characteristic-zero field permits the printed factorial and logarithm denominators. The input L is arbitrary on the natural numbers starting at zero, and its transformed series is required to be integral.",
+          "reviewer": "site-review--9_1jVR0wxPWWRTLSesEGZo5DaMpP_levLF63hyWizc",
+          "scope": "The assigned source is the unrestricted A167138 conjecture, including the example as a special case. The A167540 conjecture with L(mn+b) is a separate question. Archive-reported A167139 and A167141 restatements should share this target if confirmed.",
+          "source_statement": "The sole conjecture in A167138 COMMENTS (archived HTML line 200) asserts integer-series membership for the logarithmic transform of L(n)^m whenever it holds for L(n), for all integers m>0."
+        },
+        "dependencies": "The frozen target depends on Mathlib definitions of formal power series, formal logarithm, substitution, coefficient extraction, natural factorial and integer casts. The proposed proof cites the separately pinned TrureTuring result and is subject to server admission and topic CI.",
+        "domains": "The coefficient field is any characteristic-zero field K at the quantified universe, L maps ℕ to K, coefficient degrees are natural numbers, and exponents range over positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "2bd73e8aa06837b6ed39e1604414d5f0273bda4ad032e104e0b6aa69613c274a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e697c17dec2360e1be301911b9de26c984f42c79cda866d09bf3cc4441d0ca9"
+        },
+        "nonvacuity": "Over K=ℚ the zero sequence has zero integral transform, and the sequence supported at n=0 with value one has constant-one integral transform. Thus the integrality premise is realizable.",
+        "preparer": "site-publication-4544f10c688d906833e169211f75d023fac07295",
+        "reviewer": "site-review--9_1jVR0wxPWWRTLSesEGZo5DaMpP_levLF63hyWizc",
+        "source_sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f",
+        "target_digest": "6eea0c1a6c9d451dfd8520e82af09229ebba0f8675fe160f5a3f2f06e35ef528"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4544f10c688d906833e169211f75d023fac07295",
         "sha256": "7b2a17d1e18a08cee06725f0b124e7792283dcdf5899a106e970ab3cdd7bc46f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6eea0c1a6c9d451dfd8520e82af09229ebba0f8675fe160f5a3f2f06e35ef528"
     }
   }
